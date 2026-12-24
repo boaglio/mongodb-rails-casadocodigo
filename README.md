@@ -1,5 +1,5 @@
  
-MongoDB + Rails 6 + Bootstrap
+MongoDB + Rails 8 + Bootstrap
 ======================================
 
 * Database.....: *mongodb_rails_casadocodigo_development*
@@ -18,7 +18,7 @@ db.seriados.findOne()
 ```
 
 
-Para executar:
+Para executar (Ruby 3.2 ou superior):
 
 
 ```
