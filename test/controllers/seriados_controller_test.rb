@@ -1,49 +1,51 @@
 require 'test_helper'
 
-class SeriadosControllerTest < ActionController::TestCase
+class SeriadosControllerTest < ActionDispatch::IntegrationTest
   setup do
-    @seriado = seriados(:one)
+    Seriado.delete_all
+    @seriado = Seriado.create!(nome: 'Chaves', personagens: 'Seu Barriga, Chaves')
   end
 
   test "should get index" do
-    get :index
+    get seriados_url
     assert_response :success
-    assert_not_nil assigns(:seriados)
+    assert_select 'td', 'Chaves'
   end
 
   test "should get new" do
-    get :new
+    get new_seriado_url
     assert_response :success
   end
 
   test "should create seriado" do
     assert_difference('Seriado.count') do
-      post :create, seriado: { nome: @seriado.nome, personagens: @seriado.personagens }
+      post seriados_url, params: { seriado: { nome: 'Lost', personagens: 'Jack, Kate' } }
     end
 
-    assert_redirected_to seriado_path(assigns(:seriado))
+    assert_redirected_to seriado_url(Seriado.find_by(nome: 'Lost'))
   end
 
   test "should show seriado" do
-    get :show, id: @seriado
+    get seriado_url(@seriado)
     assert_response :success
   end
 
   test "should get edit" do
-    get :edit, id: @seriado
+    get edit_seriado_url(@seriado)
     assert_response :success
   end
 
   test "should update seriado" do
-    patch :update, id: @seriado, seriado: { nome: @seriado.nome, personagens: @seriado.personagens }
-    assert_redirected_to seriado_path(assigns(:seriado))
+    patch seriado_url(@seriado), params: { seriado: { nome: 'Chapolin' } }
+    assert_redirected_to seriado_url(@seriado)
+    assert_equal 'Chapolin', @seriado.reload.nome
   end
 
   test "should destroy seriado" do
     assert_difference('Seriado.count', -1) do
-      delete :destroy, id: @seriado
+      delete seriado_url(@seriado)
     end
 
-    assert_redirected_to seriados_path
+    assert_redirected_to seriados_url
   end
 end
